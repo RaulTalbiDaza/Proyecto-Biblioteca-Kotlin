@@ -13,7 +13,7 @@ import com.biblioteca.services.registrarUsuario
 fun menu(biblioteca: Biblioteca){
 
     do{
-        println("====== BIBLIOTECA ======")
+        println("====== BIBLIOTECA ======\n")
 
         println("0. Salir")
         println("1. Registrar libro")
@@ -23,7 +23,7 @@ fun menu(biblioteca: Biblioteca){
         println("5. Realizar préstamo")
         println("6. Devolver libro")
         println("7. Consultar préstamos activos")
-        println("8. Buscar libro")
+        println("8. Buscar libro\n")
 
         val opcion = depurarOpcion()
 

@@ -121,11 +121,11 @@ fun depurarIsbn(isbnsExistentes: List<String>): String {
 fun menuBusqueda(libros: List<Libro>){
 
     do{
-        println("====== ELIGE OPCIÓN DE BÚSQUEDA ======")
+        println("====== ELIGE OPCIÓN DE BÚSQUEDA ======\n")
 
         println("0. Salir")
         println("1. Por título")
-        println("2. Por autor")
+        println("2. Por autor\n")
 
         val opcion = depurarOpcionBusqueda()
 
