@@ -18,3 +18,16 @@ fun registrarLibro(libros: MutableList<Libro>) {
 
     println("Libro registrado correctamente.")
 }
+
+fun listarLibros(libros: List<Libro>) {
+    if (libros.isEmpty()){
+        println("No hay libros registrados. Registra uno primero")
+        return
+    }
+
+    println("ID  -  TITULO  -  AUTOR  -  DISPONIBLE")
+    for (l in libros){
+
+        println("${l.idLibro} - ${l.titulo} - ${l.autor} - ${l.disponible}")
+    }
+}
