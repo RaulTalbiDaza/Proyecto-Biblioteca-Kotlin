@@ -40,7 +40,7 @@ fun depurarId(idsExistentes: List<Int>): Int {
 
     while (true) {
 
-        print("Introduce el ISBN: ")
+        print("Introduce el ID: ")
 
         val id = readlnOrNull()?.toIntOrNull()
 
@@ -50,13 +50,73 @@ fun depurarId(idsExistentes: List<Int>): Int {
         }
 
         if (id in idsExistentes) {
-            println("Error: Este ISBN ya está registrado.")
+            println("Error: Este ID ya está registrado.")
             continue
         }
 
         return id
     }
 }
+
+
+fun depurarIsbn(isbnsExistentes: List<String>): String {
+    while (true) {
+        print("Introduce el ISBN (10 o 13 dígitos): ")
+        val isbn = readlnOrNull()?.trim()
+
+        if (isbn == null || !isbn.matches(Regex("[0-9]+"))) {
+            println("Error: El ISBN solo puede contener números.")
+            continue
+        }
+
+        if (isbn.length != 10 && isbn.length != 13) {
+            println("Error: El ISBN debe tener exactamente 10 o 13 dígitos.")
+            continue
+        }
+
+        var valido = true
+
+        if (isbn.length == 10) {
+            var suma = 0
+
+            for (i in isbn.indices) {
+                suma += isbn[i].digitToInt() * (10 - i)
+            }
+
+            valido = suma % 11 == 0
+
+        } else {
+            var suma = 0
+
+            for (i in 0 until 12) {
+                val digito = isbn[i].digitToInt()
+
+                if (i % 2 == 0) {
+                    suma += digito
+                } else {
+                    suma += digito * 3
+                }
+            }
+
+            val digitoControl = (10 - suma % 10) % 10
+
+            valido = digitoControl == isbn[12].digitToInt()
+        }
+
+        if (!valido) {
+            println("Error: El ISBN no es válido.")
+            continue
+        }
+
+        if (isbn in isbnsExistentes) {
+            println("Error: Este ISBN ya está registrado.")
+            continue
+        }
+
+        return isbn
+    }
+}
+
 
 fun menuBusqueda(libros: List<Libro>){
 

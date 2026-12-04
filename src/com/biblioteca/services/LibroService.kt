@@ -1,12 +1,12 @@
 package com.biblioteca.services
 
 import com.biblioteca.models.Libro
-import com.biblioteca.ui.depurarId
+import com.biblioteca.ui.depurarIsbn
 import com.biblioteca.ui.menuBusqueda
 
 fun registrarLibro(libros: MutableList<Libro>) {
 
-    val isbn = depurarId(libros.map { it.isbn })
+    val isbn = depurarIsbn(libros.map { it.isbn })
 
     print("Introduce el título: ")
     val titulo = readln().trim()
