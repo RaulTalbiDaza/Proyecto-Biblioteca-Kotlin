@@ -1,5 +1,8 @@
 package com.biblioteca.ui
 
+import com.biblioteca.data.Biblioteca
+import com.biblioteca.models.Libro
+
 fun depurarOpcion(): Int {
 
     while (true) {
@@ -16,11 +19,29 @@ fun depurarOpcion(): Int {
     }
 }
 
+fun depurarOpcionBusqueda(): Int {
+
+    while (true) {
+
+        print("Seleccione una opción: ")
+
+        val opcion = readlnOrNull()?.toIntOrNull()
+
+        if (opcion != null && opcion in 0..2) {
+            return opcion
+        }
+
+        println("Error: Introduce una opción válida (0-2).")
+    }
+}
+
+
+
 fun depurarId(idsExistentes: List<Int>): Int {
 
     while (true) {
 
-        print("Introduce el ID: ")
+        print("Introduce el ISBN: ")
 
         val id = readlnOrNull()?.toIntOrNull()
 
@@ -30,10 +51,91 @@ fun depurarId(idsExistentes: List<Int>): Int {
         }
 
         if (id in idsExistentes) {
-            println("Error: Este ID ya está registrado.")
+            println("Error: Este ISBN ya está registrado.")
             continue
         }
 
         return id
     }
+}
+
+fun menuBusqueda(libros: List<Libro>){
+
+    do{
+        println("====== ELIGE OPCIÓN DE BÚSQUEDA ======")
+
+        println("0. Salir")
+        println("1. Por título")
+        println("2. Por autor")
+
+        val opcion = depurarOpcionBusqueda()
+
+        when (opcion) {
+            0 -> {
+                println("Saliendo...")
+            }
+
+            1 -> {
+                println("Introduce el título del libro.")
+                val titulo = readln().trim()
+
+                if (titulo.isEmpty()) {
+                    println("Error: El título no puede estar vacío.")
+                    continue
+                }
+
+                var encontrado = false
+
+                for (l in libros) {
+
+                    if (l.titulo.contains(titulo, ignoreCase = true)) {
+
+                        val estado = if(l.disponible) "Disponible" else "Prestado"
+
+                        println("${l.isbn} - ${l.titulo} - ${l.autor} - $estado")
+
+                        encontrado = true
+                    }
+                }
+
+                if (!encontrado){
+                    println("No se han encontrado libros con ese título.")
+                }
+            }
+
+            2 -> {
+                println("Introduce el autor del libro.")
+                val autor = readln().trim()
+
+                if (autor.isEmpty()) {
+                    println("Error: El autor no puede estar vacío.")
+                    continue
+                }
+
+                var encontrado = false
+
+                for (l in libros) {
+
+                    if (l.autor.contains(autor, ignoreCase = true)) {
+
+                        val estado = if(l.disponible) "Disponible" else "Prestado"
+
+                        println("${l.isbn} - ${l.titulo} - ${l.autor} - $estado")
+
+                        encontrado = true
+                    }
+                }
+
+                if (!encontrado){
+                    println("No se han encontrado libros con ese autor.")
+                }
+            }
+        }
+
+    }while (opcion != 0)
+
+
+
+
+
 }

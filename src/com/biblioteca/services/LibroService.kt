@@ -3,10 +3,11 @@ package com.biblioteca.services
 import com.biblioteca.models.Libro
 import com.biblioteca.data.Biblioteca
 import com.biblioteca.ui.depurarId
+import com.biblioteca.ui.menuBusqueda
 
 fun registrarLibro(libros: MutableList<Libro>) {
 
-    val id = depurarId(libros.map { it.idLibro })
+    val isbn = depurarId(libros.map { it.isbn })
 
     print("Introduce el título: ")
     val titulo = readln()
@@ -14,7 +15,7 @@ fun registrarLibro(libros: MutableList<Libro>) {
     print("Introduce el autor: ")
     val autor = readln()
 
-    libros.add(Libro(id, titulo, autor))
+    libros.add(Libro(isbn, titulo, autor))
 
     println("Libro registrado correctamente.")
 }
@@ -28,6 +29,15 @@ fun listarLibros(libros: List<Libro>) {
     println("ID  -  TITULO  -  AUTOR  -  DISPONIBLE")
     for (l in libros){
 
-        println("${l.idLibro} - ${l.titulo} - ${l.autor} - ${l.disponible}")
+        println("${l.isbn} - ${l.titulo} - ${l.autor} - ${l.disponible}")
     }
+}
+
+fun buscarLibro(libros: List<Libro>) {
+    if (libros.isEmpty()){
+        println("No hay libros registrados. Registra uno primero")
+        return
+    }
+
+    menuBusqueda(libros)
 }
