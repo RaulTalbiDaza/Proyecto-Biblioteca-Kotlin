@@ -5,11 +5,7 @@ import com.biblioteca.models.Usuario
 import com.biblioteca.models.Prestamo
 import java.time.LocalDate
 
-fun registrarPrestamo(
-    libros: MutableList<Libro>,
-    usuarios: List<Usuario>,
-    prestamos: MutableList<Prestamo>
-) {
+fun registrarPrestamo(libros: MutableList<Libro>, usuarios: List<Usuario>, prestamos: MutableList<Prestamo>) {
 
     if (libros.isEmpty()) {
         println("No hay libros registrados.")
@@ -66,10 +62,7 @@ fun registrarPrestamo(
     println("Préstamo registrado correctamente.")
 }
 
-fun devolverLibro(
-    libros: MutableList<Libro>,
-    prestamos: MutableList<Prestamo>
-) {
+fun devolverLibro(libros: MutableList<Libro>, prestamos: MutableList<Prestamo>) {
 
     if (prestamos.none { !it.devuelto }) {
         println("No hay préstamos activos.")
@@ -106,11 +99,7 @@ fun devolverLibro(
     println("Libro devuelto correctamente.")
 }
 
-fun listarPrestamosActivos(
-    prestamos: List<Prestamo>,
-    libros: List<Libro>,
-    usuarios: List<Usuario>
-) {
+fun listarPrestamosActivos(prestamos: List<Prestamo>, libros: List<Libro>, usuarios: List<Usuario>) {
 
     val prestamosActivos = prestamos.filter { !it.devuelto }
 

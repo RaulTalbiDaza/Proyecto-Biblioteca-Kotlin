@@ -1,11 +1,19 @@
 package com.biblioteca.ui
 
 import com.biblioteca.data.Biblioteca
+import com.biblioteca.services.buscarLibro
+import com.biblioteca.services.devolverLibro
+import com.biblioteca.services.listarLibros
+import com.biblioteca.services.listarPrestamosActivos
+import com.biblioteca.services.listarUsuarios
+import com.biblioteca.services.registrarLibro
+import com.biblioteca.services.registrarPrestamo
+import com.biblioteca.services.registrarUsuario
 
 fun menu(biblioteca: Biblioteca){
 
     do{
-        println("====== BBIBLIOTECA ======")
+        println("====== BIBLIOTECA ======")
 
         println("0. Salir")
         println("1. Registrar libro")
@@ -20,13 +28,43 @@ fun menu(biblioteca: Biblioteca){
         val opcion = depurarOpcion()
 
         when (opcion) {
+            0 -> {
+                println("Saliendo...")
+            }
+
+            1 -> {
+                registrarLibro(biblioteca.libros)
+            }
+
+            2 -> {
+                registrarUsuario(biblioteca.usuarios)
+            }
+
+            3 -> {
+                listarLibros(biblioteca.libros)
+            }
+
+            4 -> {
+                listarUsuarios(biblioteca.usuarios)
+            }
+
+            5 -> {
+                registrarPrestamo(biblioteca.libros, biblioteca.usuarios, biblioteca.prestamos)
+            }
+
+            6 -> {
+                devolverLibro(biblioteca.libros, biblioteca.prestamos)
+            }
+
+            7 -> {
+                listarPrestamosActivos(biblioteca.prestamos, biblioteca.libros, biblioteca.usuarios)
+            }
+
+            8 -> {
+                buscarLibro(biblioteca.libros)
+            }
 
         }
 
     }while (opcion != 0)
-
-
-
-
-
 }
