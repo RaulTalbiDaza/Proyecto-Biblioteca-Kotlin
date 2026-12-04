@@ -18,7 +18,7 @@ fun registrarPrestamo(libros: MutableList<Libro>, usuarios: List<Usuario>, prest
     }
 
     print("Introduce el ISBN del libro: ")
-    val isbn = readln().toIntOrNull()
+    val isbn = readln().trim()
 
     if (isbn == null) {
         println("Error: Introduce un ISBN válido.")
@@ -70,7 +70,7 @@ fun devolverLibro(libros: MutableList<Libro>, prestamos: MutableList<Prestamo>) 
     }
 
     print("Introduce el ISBN del libro que deseas devolver: ")
-    val isbn = readln().toIntOrNull()
+    val isbn = readln().trim()
 
     if (isbn == null) {
         println("Error: Introduce un ISBN válido.")
