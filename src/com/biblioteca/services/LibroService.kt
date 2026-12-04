@@ -9,10 +9,15 @@ fun registrarLibro(libros: MutableList<Libro>) {
     val isbn = depurarId(libros.map { it.isbn })
 
     print("Introduce el título: ")
-    val titulo = readln()
+    val titulo = readln().trim()
 
     print("Introduce el autor: ")
-    val autor = readln()
+    val autor = readln().trim()
+
+    if (titulo.isEmpty() || autor.isEmpty()){
+        println("ERROR: El título y el autor no pueden estar vacíos")
+        return
+    }
 
     libros.add(Libro(isbn, titulo, autor))
 
@@ -25,10 +30,12 @@ fun listarLibros(libros: List<Libro>) {
         return
     }
 
-    println("ID  -  TITULO  -  AUTOR  -  DISPONIBLE")
+    println("ISBN  -  TITULO  -  AUTOR  -  DISPONIBILIDAD")
     for (l in libros){
 
-        println("${l.isbn} - ${l.titulo} - ${l.autor} - ${l.disponible}")
+        val estado = if(l.disponible) "Disponible" else "Prestado"
+
+        println("${l.isbn} - ${l.titulo} - ${l.autor} - $estado")
     }
 }
 
